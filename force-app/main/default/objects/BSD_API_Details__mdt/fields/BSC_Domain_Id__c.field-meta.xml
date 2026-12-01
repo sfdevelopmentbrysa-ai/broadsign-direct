@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BSC_Domain_Id__c</fullName>
+    <description>Broadsign Control domain id used by the BSC Schedules sync.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Broadsign Control domain id.</inlineHelpText>
+    <label>BSC Domain Id</label>
+    <length>50</length>
+    <unique>false</unique>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

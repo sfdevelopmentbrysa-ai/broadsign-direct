@@ -1,0 +1,31 @@
+<!-- 
+______________________________________________________________________________________________________________________________________________________________________________________________
+Created By            : rahul@brysa.co.uk
+Created Date          : 07/10/2027
+Created Version       : V1.0 
+Description           : The aura component for syncing a BSD proposal.
+______________________________________________________________________________________________________________________________________________________________________________________________    
+___________________________________________________________________________Change Log_________________________________________________________________________________________________________
+
+Modifiedby                 Version         Change Date         Purpose
+______________________________________________________________________________________________________________________________________________________________________________________________
+-->
+<!--
+ * The aura component for syncing a BSD proposal.
+ * @controller SyncBSDProposalController - The controller for syncing the proposal.
+ * @implements force:appHostable, flexipage:availableForAllPageTypes, flexipage:availableForRecordHome, force:hasRecordId, forceCommunity:availableForAllPageTypes, force:lightningQuickActionWithoutHeader, lightning:hasPageReference, lightning:isUrlAddressable
+ * @access global
+-->
+<aura:component controller="SyncBSDProposalController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader,lightning:hasPageReference,lightning:isUrlAddressable" 
+                access="global" >
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <br/>
+    <lightning:card title="" > 
+        <div class="slds-box slds-theme_shade">
+        <p>
+            <span style="font-size: 1.3em;text-align: center;">Sync is getting initiated. please wait...</span>
+        </p>
+    </div>
+    </lightning:card>
+</aura:component>

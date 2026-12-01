@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Screen_Id__c</fullName>
+    <description>used to store the screen id of the product in Broadsign Direct.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Screen id of the product in Broadsign Direct.</inlineHelpText>
+    <label>BSD API Screen Id</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

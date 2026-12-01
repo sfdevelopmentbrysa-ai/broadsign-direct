@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Generic_error</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Generic error</shortDescription>
+        <value>Could not open Broadsign Direct, please contact your administrator.</value>
+    </labels>
+    <labels>
+        <fullName>Proposal_Not_Found</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Proposal not found</shortDescription>
+        <value>Broadsign Proposal Id was not found on the record!</value>
+    </labels>
+    <labels>
+        <fullName>SyncBSDProposalBatchSize</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SyncBSDProposalBatchSize</shortDescription>
+        <value>1</value>
+    </labels>
+    <labels>
+        <fullName>BSDAmendAPITimeOut</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BSDAmendAPITimeOut</shortDescription>
+        <value>120000</value>
+    </labels>
+    <labels>
+        <fullName>SyncOppBSDDetailsDailyBatchSize</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SyncOppBSDDetailsDailyBatchSize</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>BSD_API_Details_Missing</fullName>
+        <categories>Broadsign Direct</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BSD API Details missing</shortDescription>
+        <value>Broadsign Direct API details are missing. Fill in Endpoint, Email and Password in Setup &gt; Custom Metadata Types &gt; BSD API Details.</value>
+    </labels>
+    <labels>
+        <fullName>BSD_Broadsign_Login_Failed</fullName>
+        <categories>Broadsign Direct</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Broadsign Direct login failed</shortDescription>
+        <value>Could not log in to Broadsign Direct. Ask your administrator to check the Broadsign Direct login details.</value>
+    </labels>
+    <labels>
+        <fullName>BSD_Broadsign_User_Not_Found</fullName>
+        <categories>Broadsign Sandbox</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Broadsign user not found for this Salesforce user</shortDescription>
+        <value>You are not set up as a Broadsign Direct user. Your Salesforce email ({0}) must match your Broadsign Direct user email. Ask your administrator to add you in Broadsign Direct.</value>
+    </labels>
+</CustomLabels>

@@ -1,0 +1,65 @@
+<apex:page Controller="BS_EmbeddedDirectPageController" doctype="html-5.0" standardstylesheets="false" title="Embedded Page" action="{!init}" showheader="true" sidebar="true">
+<!--
+============================================================================================================================================
+Created By            : Brysa
+Created Date          : 03/11/2026
+Created Version       : V1.0
+Description           : Page opened by the Broadsign Proposal button on the Opportunity. Uses BS_EmbeddedDirectPageController to get the
+                        proposal from Broadsign Direct as the user who clicked and shows it inside Salesforce. Shows a popup with a Go
+                        back to record button when there is no Proposal Id, the login fails, the user is not in Broadsign or Broadsign
+                        returns an error.
+============================================================================================================================================
+___________________________________________________________________________Change Log_________________________________________________________________________________________________________
+
+Modifiedby                 Version         Change Date         Purpose
+============================================================================================================================================
+______________________________________________________________________________________________________________________________________________________________________________________________
+-->
+    <apex:stylesheet value="{!URLFOR($Resource.BS_Resources, '/assets/styles/salesforce-lightning-design-system-vf.css')}" />
+    <apex:includescript value="{!URLFOR($Resource.BS_Resources, '/js/jQuery.min.js')}" />
+    <apex:slds />
+    
+    <div class="slds configLayout">
+        <apex:form id="sldsForm1">
+       		<apex:outputPanel id="dialogPanel">
+	            <apex:outputPanel rendered="{!!haveProposalId}">
+	                <div role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open">
+	                    <div class="slds-modal__container">
+	                        <div class="slds-modal__content slds-p-around--medium">
+	                            <h1>{!popupError}</h1>
+	                        </div>
+	                        <div class="slds-modal__footer">
+	                            <apex:outputlink value="{!'/' + recordId}" styleclass="slds-button slds-button--brand button-color"> Go back to record</apex:outputlink>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="slds-backdrop slds-backdrop--open"></div>
+	            </apex:outputPanel>
+		    </apex:outputPanel>	
+            <apex:outputpanel id="container" rendered="{!haveProposalId}">
+                <div class="slds-page-header slds-tabs--scoped" style="border-bottom: none;">
+                    <header role="banner" class="forceHighlightsPanel" data-aura-class="forceHighlightsPanel">
+                    	<div class="spinnerWrapper hideSpinner hideEl forceComponentSpinner slds-page-header s1FixedTop forceHighlightsStencilDesktop" data-aura-class="forceComponentSpinner" style="float:left; width:100%;">
+                            <div class="slds-section">
+                    	<apex:outputlink value="{!'/' + recordId}" styleclass="slds-button slds-button--brand button-color" >{!goBack} Go back to record</apex:outputlink>
+                            </div>
+
+                            
+               			</div>
+               		</header>
+     			</div>                
+               	<apex:outputpanel >
+                    <apex:iframe id="embededPage" src="{!embeddedURL}" width="100%" height="100%" frameborder="0" scrolling="true"></apex:iframe>
+                    <script>document.getElementById('embededPage').height = window.innerHeight-95;</script>
+               	</apex:outputpanel>
+				</apex:outputpanel>
+        </apex:form>
+    </div>
+    <style>
+    	.button-color{
+    		background-color: #802ef8 !important;
+    		border: 1px solid #802ef8 !important;
+    		float:left !important;
+		}
+    </style>
+</apex:page>

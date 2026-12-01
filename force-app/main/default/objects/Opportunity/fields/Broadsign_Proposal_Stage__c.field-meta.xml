@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Broadsign_Proposal_Stage__c</fullName>
+    <description>Specifies the Broadsign proposal stage</description>
+    <label>Broadsign Proposal Stage</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Saved</fullName>
+                <default>false</default>
+                <label>Saved</label>
+            </value>
+            <value>
+                <fullName>Held</fullName>
+                <default>false</default>
+                <label>Held</label>
+            </value>
+            <value>
+                <fullName>Partially Held</fullName>
+                <default>false</default>
+                <label>Partially Held</label>
+            </value>
+            <value>
+                <fullName>Submitted</fullName>
+                <default>false</default>
+                <label>Submitted</label>
+            </value>
+            <value>
+                <fullName>Booked</fullName>
+                <default>false</default>
+                <label>Booked</label>
+            </value>
+            <value>
+                <fullName>Live</fullName>
+                <default>false</default>
+                <label>Live</label>
+            </value>
+            <value>
+                <fullName>Cancelling</fullName>
+                <default>false</default>
+                <label>Cancelling</label>
+            </value>
+            <value>
+                <fullName>Held Cancelled</fullName>
+                <default>false</default>
+                <label>Held Cancelled</label>
+            </value>
+            <value>
+                <fullName>Ended</fullName>
+                <default>false</default>
+                <label>Ended</label>
+            </value>
+            <value>
+                <fullName>Error Need Resync</fullName>
+                <default>false</default>
+                <label>Error Need Resync</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

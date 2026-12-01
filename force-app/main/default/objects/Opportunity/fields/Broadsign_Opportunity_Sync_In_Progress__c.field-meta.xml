@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Broadsign_Opportunity_Sync_In_Progress__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>When checked, indicate that Proposal to Opportunity sync is in progress, therefore any subsequent updates pushed by Broadsign Direct will be scheduled to execute later once current sync completed.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>When checked, indicate that Proposal to Opportunity sync is in progress, therefore any subsequent updates pushed by Broadsign Direct will be scheduled to execute later once current sync completed.</inlineHelpText>
+    <label>Broadsign Opportunity Sync In Progress</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

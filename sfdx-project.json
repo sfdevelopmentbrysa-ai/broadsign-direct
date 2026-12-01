@@ -1,0 +1,32 @@
+{
+  "packageDirectories": [
+    {
+      "versionName": "ver 0.2",
+      "versionNumber": "0.2.0.NEXT",
+      "ancestorId": "04tNz0000094kGnIAI",
+      "path": "force-app",
+      "default": true,
+      "package": "Broadsign Direct",
+      "versionDescription": ""
+    }
+  ],
+  "name": "broadsign-direct",
+  "namespace": "BSDirect",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "65.0",
+  "packageAliases": {
+    "Broadsign Direct": "0HoNz00000001ddKAA",
+    "Broadsign Direct@0.1.0-1": "04tNz000008s03FIAQ",
+    "Broadsign Direct@0.1.0-2": "04tNz000008s8iLIAQ",
+    "Broadsign Direct@0.1.0-3": "04tNz000008sAozIAE",
+    "Broadsign Direct@0.1.0-4": "04tNz000008sC9GIAU",
+    "Broadsign Direct@0.1.0-5": "04tNz000008sCh7IAE",
+    "Broadsign Direct@0.1.0-6": "04tNz000008sCijIAE",
+    "Broadsign Direct@0.1.0-7": "04tNz000008segbIAA",
+    "Broadsign Direct@0.1.0-8": "04tNz000008viZBIAY",
+    "Broadsign Direct@0.1.0-9": "04tNz000008wT3SIAU",
+    "Broadsign Direct@0.1.0-10": "04tNz000008yY73IAE",
+    "Broadsign Direct@0.1.0-11": "04tNz0000090NYvIAM",
+    "Broadsign Direct@0.1.0-12": "04tNz0000094kGnIAI"
+  }
+}

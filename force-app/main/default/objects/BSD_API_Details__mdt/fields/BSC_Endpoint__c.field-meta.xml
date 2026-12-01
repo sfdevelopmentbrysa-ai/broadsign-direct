@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BSC_Endpoint__c</fullName>
+    <description>Broadsign Control API base URL used by the BSC Schedules sync.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Broadsign Control URL with port, without a trailing slash, e.g. https://api.broadsign.com:10889</inlineHelpText>
+    <label>BSC Endpoint</label>
+    <required>false</required>
+    <type>Url</type>
+</CustomField>
