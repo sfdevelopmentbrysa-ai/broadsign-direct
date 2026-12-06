@@ -14,7 +14,7 @@ Modifiedby                 Version         Change Date         Purpose
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ______________________________________________________________________________________________________________________________________________________________________________________________
 **/
-public with sharing class BSD_SendProposalAction {
+public with sharing class BSDSendProposalAction {
 
     @TestVisible private static final String PROPOSAL_PATH = '/api/v1/proposal';
     @TestVisible private static final Integer MAX_PER_TRANSACTION = 99; // 100 callouts per transaction, 1 used by login
@@ -70,7 +70,7 @@ public with sharing class BSD_SendProposalAction {
         String sessionCookie;
         String loginError;
         try {
-            sessionCookie = BroadsignDirectAPICalls.loginIntoBSD();
+            sessionCookie = BSDBroadsignDirectAPICalls.loginIntoBSD();
         } catch (Exception ex) {
             loginError = ex.getMessage();
         }
@@ -122,7 +122,7 @@ public with sharing class BSD_SendProposalAction {
      */
     private static HttpResponse post(String body, String sessionCookie) {
         HttpRequest request = new HttpRequest();
-        request.setEndpoint(BroadsignDirectAPICalls.getEndpoint() + PROPOSAL_PATH);
+        request.setEndpoint(BSDBroadsignDirectAPICalls.getEndpoint() + PROPOSAL_PATH);
         request.setMethod('POST');
         request.setHeader('Content-Type', 'application/json;charset=UTF-8');
         request.setHeader('Cookie', sessionCookie);
@@ -157,7 +157,7 @@ public with sharing class BSD_SendProposalAction {
                 'book' => false, 'contact_edit' => false, 'sync_button' => false, 'hold' => false,
                 'sync' => false, 'download' => false, 'edit' => false, 'delete' => false
             },
-            'owner_email' => text(BroadsignDirectAPICalls.toBroadsignEmail(req.ownerEmail))
+            'owner_email' => text(BSDBroadsignDirectAPICalls.toBroadsignEmail(req.ownerEmail))
         };
         return JSON.serialize(body);
     }
@@ -192,7 +192,7 @@ public with sharing class BSD_SendProposalAction {
                 return value == null ? null : Integer.valueOf(String.valueOf(value));
             }
         } catch (Exception ex) {
-            System.debug(LoggingLevel.WARN, 'BSD_SendProposalAction: could not read proposal id');
+            System.debug(LoggingLevel.WARN, 'BSDSendProposalAction: could not read proposal id');
         }
         return null;
     }

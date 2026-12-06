@@ -12,11 +12,11 @@ ________________________________________________________________________________
 -->
 <!--
  * The aura component for syncing a BSD proposal.
- * @controller SyncBSDProposalController - The controller for syncing the proposal.
+ * @controller BSDSyncBSDProposalController - The controller for syncing the proposal.
  * @implements force:appHostable, flexipage:availableForAllPageTypes, flexipage:availableForRecordHome, force:hasRecordId, forceCommunity:availableForAllPageTypes, force:lightningQuickActionWithoutHeader, lightning:hasPageReference, lightning:isUrlAddressable
  * @access global
 -->
-<aura:component controller="SyncBSDProposalController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader,lightning:hasPageReference,lightning:isUrlAddressable" 
+<aura:component controller="BSDirect.BSDSyncBSDProposalController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader,lightning:hasPageReference,lightning:isUrlAddressable" 
                 access="global" >
     
     <aura:handler name="init" value="{!this}" action="{!c.doInit}" />

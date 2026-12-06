@@ -3,7 +3,7 @@
 Created By            : Brysa
 Created Date          : 30/11/2026
 Created Version       : V1.0
-Description           : Test coverage for SyncBscSchedulesBatch — covers Schedulable entry point,
+Description           : Test coverage for BSDSyncBscSchedulesBatch — covers Schedulable entry point,
                         happy-path upsert, inactive schedule filtering, non-200 response handling,
                         null/blank date & day-mask edge cases, and decodeDayMask bit combinations.
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -13,7 +13,7 @@ Modifiedby                 Version         Change Date         Purpose
 _____________________________________________________________________________________________________________________________________________
 **/
 @IsTest
-private class TestSyncBscSchedulesBatch {
+private class TestBSDSyncBscSchedulesBatch {
 
     // ── Mock ─────────────────────────────────────────────────────────────────
 
@@ -54,7 +54,7 @@ private class TestSyncBscSchedulesBatch {
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(200, buildBody(1001, true, '2026-07-01', '2026-07-31', '06:00:00', '23:00:00', 62)));
 
         Test.startTest();
-        SyncBscSchedulesBatch job = new SyncBscSchedulesBatch();
+        BSDSyncBscSchedulesBatch job = new BSDSyncBscSchedulesBatch();
         job.execute((SchedulableContext) null);
         Test.stopTest();
 
@@ -71,7 +71,7 @@ private class TestSyncBscSchedulesBatch {
 
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(200, body));
         Test.startTest();
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
         Test.stopTest();
 
         List<BSDirect__BSC_Schedule__c> recs = [SELECT BSDirect__Broadsign_Schedule_Id__c, BSDirect__Broadsign_Proposal_Item__c, BSDirect__Start_Date__c, BSDirect__End_Date__c, BSDirect__Start_Time__c, BSDirect__End_Time__c, BSDirect__Days_of_the_Week_Mask__c FROM BSDirect__BSC_Schedule__c ];
@@ -97,7 +97,7 @@ private class TestSyncBscSchedulesBatch {
 
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(200, body));
         Test.startTest();
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
         Test.stopTest();
 
         System.assertEquals(0, [SELECT COUNT() FROM BSDirect__BSC_Schedule__c], 'Inactive schedule should not be upserted');
@@ -112,7 +112,7 @@ private class TestSyncBscSchedulesBatch {
 
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(500, '{"error":"internal"}'));
         Test.startTest();
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
         Test.stopTest();
 
         System.assertEquals(0, [SELECT COUNT() FROM BSDirect__BSC_Schedule__c], 'Non-200 should produce no records');
@@ -128,7 +128,7 @@ private class TestSyncBscSchedulesBatch {
 
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(200, body));
         Test.startTest();
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
         Test.stopTest();
 
         System.assertEquals(0, [SELECT COUNT() FROM BSDirect__BSC_Schedule__c], 'Null schedule array should produce no records');
@@ -144,7 +144,7 @@ private class TestSyncBscSchedulesBatch {
 
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(200, body));
         Test.startTest();
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
         Test.stopTest();
 
         List<BSDirect__BSC_Schedule__c> recs = [SELECT BSDirect__Start_Date__c, BSDirect__End_Date__c FROM BSDirect__BSC_Schedule__c];
@@ -163,7 +163,7 @@ private class TestSyncBscSchedulesBatch {
 
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(200, body));
         Test.startTest();
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
         Test.stopTest();
 
         BSDirect__BSC_Schedule__c r = [SELECT BSDirect__Days_of_the_Week_Mask__c FROM BSDirect__BSC_Schedule__c LIMIT 1];
@@ -180,8 +180,8 @@ private class TestSyncBscSchedulesBatch {
 
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(200, body));
         Test.startTest();
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
         Test.stopTest();
 
         System.assertEquals(1, [SELECT COUNT() FROM BSDirect__BSC_Schedule__c], 'Re-upsert should not create duplicates');
@@ -193,7 +193,7 @@ private class TestSyncBscSchedulesBatch {
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(200, buildBody(9001, true, '2026-07-01', '2026-07-31', '06:00:00', '23:00:00', 127)));
     
         Test.startTest();
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
         Test.stopTest();
     
         BSDirect__BSC_Schedule__c r = [SELECT BSDirect__Days_of_the_Week_Mask__c FROM BSDirect__BSC_Schedule__c WHERE BSDirect__Broadsign_Schedule_Id__c = 9001];
@@ -206,7 +206,7 @@ private class TestSyncBscSchedulesBatch {
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(200, buildBody(9002, true, '2026-07-01', '2026-07-31', '06:00:00', '23:00:00', 96))); // Sat+Sun = 32+64
     
         Test.startTest();
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
         Test.stopTest();
     
         BSDirect__BSC_Schedule__c r = [SELECT BSDirect__Days_of_the_Week_Mask__c FROM BSDirect__BSC_Schedule__c WHERE BSDirect__Broadsign_Schedule_Id__c = 9002];
@@ -219,7 +219,7 @@ private class TestSyncBscSchedulesBatch {
     static void testNoPLIsInScope() {
         Test.setMock(HttpCalloutMock.class, new ScheduleMock(200, '{}'));
         Test.startTest();
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
         Test.stopTest();
 
         System.assertEquals(0, [SELECT COUNT() FROM BSDirect__BSC_Schedule__c], 'No PLIs should mean no schedules');

@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Sync_BSD_Proposal_Stage</name>
+        <name>Sync_BSD_Proposal_Stage1</name>
         <label>Sync BSD Proposal Stage</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <actionName>BroadsignDirectSyncStage</actionName>
+        <actionName>BSDBroadsignDirectSyncStage</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>opportunityList</name>
             <value>
                 <elementReference>$Record</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
             </value>
         </inputParameters>
-        <nameSegment>BroadsignDirectSyncStage</nameSegment>
+        <nameSegment>BSDBroadsignDirectSyncStage</nameSegment>
+        <offset>0</offset>
     </actionCalls>
     <apiVersion>65.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
@@ -35,7 +37,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Sync_BSD_Proposal_Stage</targetReference>
+                <targetReference>Sync_BSD_Proposal_Stage1</targetReference>
             </connector>
             <label>Yes, has Proposal Id</label>
         </rules>
@@ -68,7 +70,7 @@
         <locationY>0</locationY>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>BSDirect__Last_Sync_Date__c</field>
+            <field>Last_Sync_Date__c</field>
             <operator>IsChanged</operator>
             <value>
                 <booleanValue>true</booleanValue>

@@ -3,7 +3,7 @@
 Created By            : Brysa
 Created Date          : 03/11/2026
 Created Version       : V1.0
-Description           : Batch job started by the Sync BSD Proposal button (SyncBSDProposalController). Logs in to Broadsign Direct, gets the
+Description           : Batch job started by the Sync BSD Proposal button (BSDSyncBSDProposalController). Logs in to Broadsign Direct, gets the
                         proposal's items and, for each item, reads its status, price, dates, screens, buy type, share of voice and day parts.
                         Creates or updates the Broadsign Proposal Item records, and creates or updates one Opportunity Product per screen
                         (product matched on Screen_Id__c, or the BSD-UNMATCHED product if there is no match) with the price split across the
@@ -26,7 +26,7 @@ ________________________________________________________________________________
 * @param opportunityName The name of the opportunity associated with the proposal.
 * @param syncInitiatedUserId The ID of the user who initiated the sync.
 */
-global class SyncBSDProposalBatchController  implements Database.Batchable<Integer>,Database.AllowsCallouts,Database.stateful{
+global class BSDSyncBSDProposalBatchController  implements Database.Batchable<Integer>,Database.AllowsCallouts,Database.stateful{
     /**
 * Custom exception class.
 */
@@ -38,14 +38,14 @@ global class SyncBSDProposalBatchController  implements Database.Batchable<Integ
     //Public list<Broadsign_Proposal_Item__c> deleteRemovedPLIList = new list<Broadsign_Proposal_Item__c>();
     
     /**
-* Constructor for SyncBSDProposalBatchController.
+* Constructor for BSDSyncBSDProposalBatchController.
 *
 * @param tempProposalId The ID of the proposal being synced.
 * @param tempOpportunityId The ID of the opportunity associated with the proposal.
 * @param tempOppName The name of the opportunity associated with the proposal.
 * @param tempUserID The ID of the user who initiated the sync.
 */
-    global SyncBSDProposalBatchController(Integer tempProposalId,Id tempOpportunityId,String tempOppName,string tempUserID)
+    global BSDSyncBSDProposalBatchController(Integer tempProposalId,Id tempOpportunityId,String tempOppName,string tempUserID)
     {
         proposalId = tempProposalId;
         opportunityId = tempOpportunityId;
@@ -67,10 +67,10 @@ global class SyncBSDProposalBatchController  implements Database.Batchable<Integ
         }
         else
         {
-            sessionID = BroadsignDirectAPICalls.loginIntoBSD();
+            sessionID = BSDBroadsignDirectAPICalls.loginIntoBSD();
         }
         
-        return BroadsignDirectAPICalls.getProposalItemsList(sessionID,proposalId);
+        return BSDBroadsignDirectAPICalls.getProposalItemsList(sessionID,proposalId);
     } 
     
     /**
@@ -119,7 +119,7 @@ sessionID = 'session=.eJwlzjEOwzAIQNG7MGN8ZKTWQYEcXtpBNKSJKoV4-PsY';
 }
 else
 {
-sessionID = BroadsignDirectAPICalls.loginIntoBSD();
+sessionID = BSDBroadsignDirectAPICalls.loginIntoBSD();
 }*/
         
         map<Integer,Broadsign_Proposal_Item__c> proposalLineItemIdVsProposalItemMap = new map<Integer,Broadsign_Proposal_Item__c>();
@@ -155,7 +155,7 @@ sessionID = BroadsignDirectAPICalls.loginIntoBSD();
             pliDetailsMap = new map<String,String>();
             
             //START :: Get the Proposal item details like status,price,screens,start date,end date,...
-            JSONParser parser = JSON.createParser(BroadsignDirectAPICalls.proposalItemDetails(sessionID,proposalItemIntId,true));
+            JSONParser parser = JSON.createParser(BSDBroadsignDirectAPICalls.proposalItemDetails(sessionID,proposalItemIntId,true));
             
             while (parser.nextToken() != null) 
             {
@@ -321,7 +321,7 @@ sessionID = BroadsignDirectAPICalls.loginIntoBSD();
                 //START :: get PLI day parts
                 if(Date.valueOf(pliDetailsMap.get('end_date')) > system.today() && pliDetailsMap.get('is_preemptible') != 'true'  && (pliDetailsMap.get('status') == '11' || pliDetailsMap.get('status') == '10')){
                     
-                    Map<String, Object> proposalItemPlayoutDetailsResponse = (Map<String, Object>) JSON.deserializeUntyped(BroadsignDirectAPICalls.proposalItemPlayoutDetails(sessionID,proposalItemIntId));
+                    Map<String, Object> proposalItemPlayoutDetailsResponse = (Map<String, Object>) JSON.deserializeUntyped(BSDBroadsignDirectAPICalls.proposalItemPlayoutDetails(sessionID,proposalItemIntId));
                     // Join weekdays for multi-select picklist format
                     pliDayParts = String.join(new List<String>(getBookedWeekDaysForFirstScreen(proposalItemPlayoutDetailsResponse)), ';');
                 }
@@ -473,7 +473,7 @@ sessionID = BroadsignDirectAPICalls.loginIntoBSD();
                     /*pli.Booking_Type__c = 'NA';
 pli.Transferable__c = true;
 
-proposalDescription = BroadsignDirectAPICalls.getProposalDescription(sessionId,proposalId);
+proposalDescription = BSDBroadsignDirectAPICalls.getProposalDescription(sessionId,proposalId);
 system.debug('proposalDescription =>'+proposalDescription);
 
 if(proposalDescription != null && proposalDescription != '')
@@ -531,7 +531,7 @@ system.debug('newProposalDescription =>'+newProposalDescription);
 } 
 } 
 }*/
-                    //BroadsignDirectAPICalls.updateProposalDescription(sessionID,proposalId,newProposalDescription);
+                    //BSDBroadsignDirectAPICalls.updateProposalDescription(sessionID,proposalId,newProposalDescription);
                     insertProposalItemsList.add(pli);
                     system.debug('adding to insertProposalItemsList =>');
                 }
@@ -772,10 +772,10 @@ sessionID = 'session=.eJwlzjEOwzAIQNG7MGewTcCQy0QGg9I1aaaqd2-kzl9P-h_Y84zrgO193r
 }
 else
 {
-sessionID = BroadsignDirectAPICalls.loginIntoBSD();
+sessionID = BSDBroadsignDirectAPICalls.loginIntoBSD();
 }*/
         
-        list<Integer> proposalItemsIdList = BroadsignDirectAPICalls.getProposalItemsList(sessionID,proposalId);
+        list<Integer> proposalItemsIdList = BSDBroadsignDirectAPICalls.getProposalItemsList(sessionID,proposalId);
         
         for(Broadsign_Proposal_Item__c pli: [select id,name,Proposal_Item_Id__c,Opportunity__c from Broadsign_Proposal_Item__c where Opportunity__c =: opportunityId])
         {

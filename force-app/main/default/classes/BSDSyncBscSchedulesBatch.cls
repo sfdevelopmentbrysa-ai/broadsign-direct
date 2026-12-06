@@ -19,10 +19,10 @@ ________________________________________________________________________________
 **/
 /*//code to run the schedule class from dev console
 SchedulableContext sc = null;
-SyncBscSchedulesBatch tsc = new SyncBscSchedulesBatch();
+BSDSyncBscSchedulesBatch tsc = new BSDSyncBscSchedulesBatch();
 tsc.execute(sc);
 */
-global class SyncBscSchedulesBatch implements Schedulable, Database.Batchable<SObject>, Database.AllowsCallouts {
+global class BSDSyncBscSchedulesBatch implements Schedulable, Database.Batchable<SObject>, Database.AllowsCallouts {
 
     // Day names by ISO day number (1 = Monday ... 7 = Sunday)
     private static final Map<Integer, String> DAY_NAMES = new Map<Integer, String>{1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'};
@@ -31,7 +31,7 @@ global class SyncBscSchedulesBatch implements Schedulable, Database.Batchable<SO
      * Constructor
      * Global no-argument constructor so the installing org can create and schedule this job.
      */
-    global SyncBscSchedulesBatch() {}
+    global BSDSyncBscSchedulesBatch() {}
     
     /*
      * execute (Schedulable)
@@ -41,7 +41,7 @@ global class SyncBscSchedulesBatch implements Schedulable, Database.Batchable<SO
      * @return     : Void
      */
     global void execute(SchedulableContext sc) {
-        Database.executeBatch(new SyncBscSchedulesBatch(), 50);
+        Database.executeBatch(new BSDSyncBscSchedulesBatch(), 50);
     }
 
     /*
@@ -72,7 +72,7 @@ global class SyncBscSchedulesBatch implements Schedulable, Database.Batchable<SO
      * @return     : Void
      */
     public void execute(Database.BatchableContext bc, List<Broadsign_Proposal_Item__c> plis) {
-        BSD_API_Details__mdt apiDetails = BroadsignDirectAPICalls.getApiDetails();
+        BSD_API_Details__mdt apiDetails = BSDBroadsignDirectAPICalls.getApiDetails();
         List<BSC_Schedule__c> toUpsert = new List<BSC_Schedule__c>();
         Map<Id, Date> pliIdVsEarliestStartDate = new Map<Id, Date>();
         List<Broadsign_Proposal_Item__c> plisToUpdate = new List<Broadsign_Proposal_Item__c>();
@@ -85,7 +85,7 @@ global class SyncBscSchedulesBatch implements Schedulable, Database.Batchable<SO
 
         // Broadsign Control details from BSD API Details (custom metadata), filled in per org
         if (String.isBlank(apiDetails.BSC_Endpoint__c) || String.isBlank(apiDetails.BSC_Token__c) || String.isBlank(apiDetails.BSC_Domain_Id__c)) {
-            System.debug(LoggingLevel.ERROR, 'SyncBscSchedulesBatch: BSC Endpoint, BSC Token or BSC Domain Id is blank in BSD API Details - nothing synced.');
+            System.debug(LoggingLevel.ERROR, 'BSDSyncBscSchedulesBatch: BSC Endpoint, BSC Token or BSC Domain Id is blank in BSD API Details - nothing synced.');
             return;
         }
 
@@ -102,7 +102,7 @@ global class SyncBscSchedulesBatch implements Schedulable, Database.Batchable<SO
                 response = new Http().send(request);
 
                 if (response.getStatusCode() != 200) {
-                    System.debug(LoggingLevel.WARN, 'SyncBscSchedulesBatch non-200 for provider ' + pli.Provider_Id__c.longValue() + ': ' + response.getStatusCode());
+                    System.debug(LoggingLevel.WARN, 'BSDSyncBscSchedulesBatch non-200 for provider ' + pli.Provider_Id__c.longValue() + ': ' + response.getStatusCode());
                     continue;
                 }
                 schedules = (List<Object>) ((Map<String, Object>) JSON.deserializeUntyped(response.getBody())).get('schedule');
@@ -149,7 +149,7 @@ global class SyncBscSchedulesBatch implements Schedulable, Database.Batchable<SO
                 update plisToUpdate;
             }
         } catch (Exception e) {
-            System.debug(LoggingLevel.ERROR, 'SyncBscSchedulesBatch failed: ' + e.getMessage());
+            System.debug(LoggingLevel.ERROR, 'BSDSyncBscSchedulesBatch failed: ' + e.getMessage());
         }
     }
 
@@ -161,7 +161,7 @@ global class SyncBscSchedulesBatch implements Schedulable, Database.Batchable<SO
      * @return     : Void
      */
     public void finish(Database.BatchableContext bc) {
-        System.debug('SyncBscSchedulesBatch: completed.');
+        System.debug('BSDSyncBscSchedulesBatch: completed.');
     }
 
     /*

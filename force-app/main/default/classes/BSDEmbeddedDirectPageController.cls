@@ -3,7 +3,7 @@
 Created By            : Brysa
 Created Date          : 03/11/2026
 Created Version       : V1.0
-Description           : Controller for the Broadsign Proposal button (page BS_DirectEmbeddedProposal). Reads the Broadsign Proposal Id of the
+Description           : Controller for the Broadsign Proposal button (page BSDDirectEmbeddedProposal). Reads the Broadsign Proposal Id of the
                         Opportunity, logs in to Broadsign Direct (BSD API Details) and gets the embedded proposal link as the user who
                         clicked (login_as = user email), then opens it. Shows a popup message when there is no Proposal Id, the login fails,
                         the user is not in Broadsign or Broadsign returns an error.
@@ -14,7 +14,7 @@ Modifiedby                 Version         Change Date         Purpose
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ______________________________________________________________________________________________________________________________________________________________________________________________
 **/
-public with sharing class BS_EmbeddedDirectPageController {
+public with sharing class BSDEmbeddedDirectPageController {
 
     public Id recordId {get; set;}
     public String embeddedURL {get; set;}
@@ -26,7 +26,7 @@ public with sharing class BS_EmbeddedDirectPageController {
      * Constructor
      * Reads the Opportunity Id from the page "id" parameter.
      */
-    public BS_EmbeddedDirectPageController(){
+    public BSDEmbeddedDirectPageController(){
         recordId = ApexPages.currentPage().getParameters().get('id');
         goBack = '<< ';
     }
@@ -57,10 +57,10 @@ public with sharing class BS_EmbeddedDirectPageController {
 
             // 2. Log in to Broadsign Direct with the BSD API Details login
             try{
-                sessionCookie = BroadsignDirectAPICalls.loginIntoBSD();
-                baseUrl = BroadsignDirectAPICalls.getEndpoint();
+                sessionCookie = BSDBroadsignDirectAPICalls.loginIntoBSD();
+                baseUrl = BSDBroadsignDirectAPICalls.getEndpoint();
             }catch(Exception ex){
-                System.debug(LoggingLevel.ERROR, 'BS_EmbeddedDirectPageController login: ' + ex.getMessage());
+                System.debug(LoggingLevel.ERROR, 'BSDEmbeddedDirectPageController login: ' + ex.getMessage());
             }
             if(String.isBlank(sessionCookie)){
                 popupError = Label.BSD_Broadsign_Login_Failed;
@@ -69,7 +69,7 @@ public with sharing class BS_EmbeddedDirectPageController {
 
             // 3. Get the embedded proposal link as the clicking user (no fallback to the login account).
             //    The email is sent in the Broadsign account's format (plain, or +dom_<domain id> on the new platform).
-            request.setEndpoint(baseUrl + '/api/v1/proposal/' + opportunity.Broadsign_Proposal_Id__c.longValue() + '/embedded?login_as=' + EncodingUtil.urlEncode(BroadsignDirectAPICalls.toBroadsignEmail(UserInfo.getUserEmail()), 'UTF-8'));
+            request.setEndpoint(baseUrl + '/api/v1/proposal/' + opportunity.Broadsign_Proposal_Id__c.longValue() + '/embedded?login_as=' + EncodingUtil.urlEncode(BSDBroadsignDirectAPICalls.toBroadsignEmail(UserInfo.getUserEmail()), 'UTF-8'));
             request.setMethod('GET');
             request.setTimeout(30000);
             request.setHeader('Accept', 'application/json');
@@ -93,7 +93,7 @@ public with sharing class BS_EmbeddedDirectPageController {
             haveProposalId = true;
         }catch(Exception ex){
             popupError = Label.Generic_error;
-            System.debug(LoggingLevel.ERROR, 'BS_EmbeddedDirectPageController.init: ' + ex.getMessage());
+            System.debug(LoggingLevel.ERROR, 'BSDEmbeddedDirectPageController.init: ' + ex.getMessage());
         }
     }
 }

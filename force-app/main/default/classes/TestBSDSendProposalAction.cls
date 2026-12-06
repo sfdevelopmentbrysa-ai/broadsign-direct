@@ -3,7 +3,7 @@
 Created By            : Brysa
 Created Date          : 03/11/2026
 Created Version       : V1.0
-Description           : Test class for BSD_SendProposalAction. Broadsign Direct is mocked. Covers creating a proposal (POST /api/v1/proposal
+Description           : Test class for BSDSendProposalAction. Broadsign Direct is mocked. Covers creating a proposal (POST /api/v1/proposal
                         with the session cookie and the mapped Opportunity values, locks all false, no category_ids), a Broadsign error
                         response, login failure, a null request, and the helper methods that build the request body and read the Proposal Id.
 --------------------------------------------------------------------------------------------------------------------------------------------
@@ -14,7 +14,7 @@ Modifiedby                 Version         Change Date         Purpose
 ______________________________________________________________________________________________________________________________________________________________________________________________
 **/
 @IsTest
-private class TestBSD_SendProposalAction {
+private class TestBSDSendProposalAction {
 
     private class BroadsignMock implements HttpCalloutMock {
         Integer loginStatus = 200;
@@ -37,8 +37,8 @@ private class TestBSD_SendProposalAction {
         }
     }
 
-    private static BSD_SendProposalAction.Request sample() {
-        BSD_SendProposalAction.Request req = new BSD_SendProposalAction.Request();
+    private static BSDSendProposalAction.Request sample() {
+        BSDSendProposalAction.Request req = new BSDSendProposalAction.Request();
         req.name = 'Test Opp';
         req.description = 'Test proposal';
         req.price = 1500;
@@ -57,7 +57,7 @@ private class TestBSD_SendProposalAction {
         Test.setMock(HttpCalloutMock.class, mock);
 
         Test.startTest();
-        List<BSD_SendProposalAction.Result> results = BSD_SendProposalAction.send(new List<BSD_SendProposalAction.Request>{ sample() });
+        List<BSDSendProposalAction.Result> results = BSDSendProposalAction.send(new List<BSDSendProposalAction.Request>{ sample() });
         Test.stopTest();
 
         Assert.areEqual(12345, results[0].proposalId, 'Proposal id returned');
@@ -87,7 +87,7 @@ private class TestBSD_SendProposalAction {
         Test.setMock(HttpCalloutMock.class, mock);
 
         Test.startTest();
-        List<BSD_SendProposalAction.Result> results = BSD_SendProposalAction.send(new List<BSD_SendProposalAction.Request>{ sample() });
+        List<BSDSendProposalAction.Result> results = BSDSendProposalAction.send(new List<BSDSendProposalAction.Request>{ sample() });
         Test.stopTest();
 
         Assert.isNull(results[0].proposalId, 'No id');
@@ -102,17 +102,17 @@ private class TestBSD_SendProposalAction {
         Test.setMock(HttpCalloutMock.class, mock);
 
         Test.startTest();
-        List<BSD_SendProposalAction.Result> results = BSD_SendProposalAction.send(new List<BSD_SendProposalAction.Request>{ sample(), null });
+        List<BSDSendProposalAction.Result> results = BSDSendProposalAction.send(new List<BSDSendProposalAction.Request>{ sample(), null });
         Test.stopTest();
 
         Assert.isTrue(results[0].errorMessage.startsWith('Broadsign Direct login failed'), 'Login error');
         Assert.isNotNull(results[1].errorMessage, 'Null request handled');
         Assert.isTrue(mock.creates.isEmpty(), 'No create without login');
-        Assert.isTrue(BSD_SendProposalAction.send(null).isEmpty(), 'No requests');
-        Assert.isNull(BSD_SendProposalAction.readProposalId(''), 'Blank body');
-        Assert.isNull(BSD_SendProposalAction.readProposalId('not json'), 'Not JSON');
-        Assert.areEqual(7, BSD_SendProposalAction.readProposalId('{"id": 7}'), 'Id read');
-        Map<String, Object> body = (Map<String, Object>) JSON.deserializeUntyped(BSD_SendProposalAction.buildBody(new BSD_SendProposalAction.Request()));
+        Assert.isTrue(BSDSendProposalAction.send(null).isEmpty(), 'No requests');
+        Assert.isNull(BSDSendProposalAction.readProposalId(''), 'Blank body');
+        Assert.isNull(BSDSendProposalAction.readProposalId('not json'), 'Not JSON');
+        Assert.areEqual(7, BSDSendProposalAction.readProposalId('{"id": 7}'), 'Id read');
+        Map<String, Object> body = (Map<String, Object>) JSON.deserializeUntyped(BSDSendProposalAction.buildBody(new BSDSendProposalAction.Request()));
         Assert.areEqual(0, body.get('price'), 'Blank price sent as 0');
         Assert.areEqual('', body.get('description'), 'Blank description sent as empty');
     }
