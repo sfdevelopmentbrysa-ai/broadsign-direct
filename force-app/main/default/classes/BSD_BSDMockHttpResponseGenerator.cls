@@ -4,7 +4,7 @@ Created By            : Brysa
 Created Date          : 03/11/2026
 Created Version       : V1.0
 Description           : Test helper (HttpCalloutMock) that returns sample Broadsign Direct API responses, so the test classes can run the
-                        Sync BSD Proposal code without calling Broadsign. Used with Test.setMock in TestSyncBSDProposalController.
+                        Sync BSD Proposal code without calling Broadsign. Used with Test.setMock in TestBSDSyncBSDProposalController.
 --------------------------------------------------------------------------------------------------------------------------------------------
 ___________________________________________________________________________Change Log_________________________________________________________________________________________________________
 
@@ -13,7 +13,7 @@ Modifiedby                 Version         Change Date         Purpose
 ______________________________________________________________________________________________________________________________________________________________________________________________
 **/
 @isTest 
-global class BSDMockHttpResponseGenerator implements HttpCalloutMock {     
+global class BSD_BSDMockHttpResponseGenerator implements HttpCalloutMock {     
     
     // A flag to keep track of the status of the proposal
     global static Integer flag = 0;     

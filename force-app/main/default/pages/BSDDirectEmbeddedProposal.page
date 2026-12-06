@@ -1,10 +1,10 @@
-<apex:page Controller="BS_EmbeddedDirectPageController" doctype="html-5.0" standardstylesheets="false" title="Embedded Page" action="{!init}" showheader="true" sidebar="true">
+<apex:page Controller="BSDirect.BSDEmbeddedDirectPageController" doctype="html-5.0" standardstylesheets="false" title="Embedded Page" action="{!init}" showheader="true" sidebar="true">
 <!--
 ============================================================================================================================================
 Created By            : Brysa
 Created Date          : 03/11/2026
 Created Version       : V1.0
-Description           : Page opened by the Broadsign Proposal button on the Opportunity. Uses BS_EmbeddedDirectPageController to get the
+Description           : Page opened by the Broadsign Proposal button on the Opportunity. Uses BSDEmbeddedDirectPageController to get the
                         proposal from Broadsign Direct as the user who clicked and shows it inside Salesforce. Shows a popup with a Go
                         back to record button when there is no Proposal Id, the login fails, the user is not in Broadsign or Broadsign
                         returns an error.

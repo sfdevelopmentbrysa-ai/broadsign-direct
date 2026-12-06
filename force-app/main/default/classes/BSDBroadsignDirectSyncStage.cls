@@ -10,7 +10,7 @@ ___________________________________________________________________________Chang
 Modifiedby                 Version         Change Date         Purpose 
 ___________________________________________________________________________________________________________________________________________________________________________________________
 **/
-public class BroadsignDirectSyncStage{
+global class BSDBroadsignDirectSyncStage{
     
     /**
 * This method is used to update "Broadsign Proposal Stage" on oppotunity
@@ -18,10 +18,10 @@ public class BroadsignDirectSyncStage{
 * @param opportunityList - list of opportunities to update "Broadsign Proposal Stage"
 */
     @InvocableMethod(Label='Sync BSD Proposal Stage On Opportunity')
-    public static void syncBSDProposalStatus(List<Opportunity> opportunityList) {
+    global static void syncBSDProposalStatus(List<Opportunity> opportunityList) {
         Integer status = 0;
         string resposeBody = '',holdExpiryDateTime = '',proposalStartDate = '';        
-        String sessionID = BroadsignDirectAPICalls.loginIntoBSD();
+        String sessionID = BSDBroadsignDirectAPICalls.loginIntoBSD();
         List<Opportunity> updateOppList = new list<Opportunity>();
         
         for(Opportunity opp : opportunityList)
@@ -32,7 +32,7 @@ public class BroadsignDirectSyncStage{
                 holdExpiryDateTime = '';
                 proposalStartDate = '';
                 system.debug('opp.Broadsign_Proposal_Id__c =>'+opp.Broadsign_Proposal_Id__c);
-                resposeBody = BroadsignDirectAPICalls.getProposalDetails(sessionID,Integer.ValueOf(opp.Broadsign_Proposal_Id__c));
+                resposeBody = BSDBroadsignDirectAPICalls.getProposalDetails(sessionID,Integer.ValueOf(opp.Broadsign_Proposal_Id__c));
                 
                 if(resposeBody != 'no data')
                 {
@@ -138,7 +138,7 @@ public class BroadsignDirectSyncStage{
         if(updateOppList.size() > 0)
         {
             system.debug('updateOppList =>'+updateOppList);
-            //Calling BroadsignDirectSyncStage to update the opportunity
+            //Calling BSDBroadsignDirectSyncStage to update the opportunity
             UpdateOpportunityDetailsQueueable sbpQueueable = new UpdateOpportunityDetailsQueueable(updateOppList);
             
             // Enqueue the queueable job

@@ -3,7 +3,7 @@
 Created By            : Brysa
 Created Date          : 03/11/2026
 Created Version       : V1.0
-Description           : This class is used to do test covearge of SyncBSDProposalBatchController class and BroadsignDirectSyncStage class
+Description           : This class is used to do test covearge of SyncBSDProposalBatchController class and BSDBroadsignDirectSyncStage class
 ---------------------------------------------------------------------------------------------------------------------------------------------    
 ___________________________________________________________________________Change Log_________________________________________________________________________________________________________
 
@@ -11,13 +11,13 @@ Modifiedby                 Version         Change Date         Purpose
 ______________________________________________________________________________________________________________________________________________________________________________________________
 **/
 @isTest
-public class TestSyncOppBSDDetailsDaily {
+public class TestBSDSyncOppBSDDetailsDaily {
 
     @isTest
-    public static void testSyncOppBSDDetailsDaily()
+    public static void TestBSDSyncOppBSDDetailsDaily()
     {
         // Set mock callout class 
-        Test.setMock(HttpCalloutMock.class, new BSDMockHttpResponseGenerator());
+        Test.setMock(HttpCalloutMock.class, new BSD_BSDMockHttpResponseGenerator());
         
         Account acc = new Account(Name='test', Type = 'Landlord');
         insert acc;
@@ -55,7 +55,7 @@ public class TestSyncOppBSDDetailsDaily {
                     
         //code to run the schedule class
         SchedulableContext sc = null;
-        SyncOppBSDDetailsDaily tsc = new SyncOppBSDDetailsDaily();
+        BSDSyncOppBSDDetailsDaily tsc = new BSDSyncOppBSDDetailsDaily();
         tsc.execute(sc); 
     }
 }

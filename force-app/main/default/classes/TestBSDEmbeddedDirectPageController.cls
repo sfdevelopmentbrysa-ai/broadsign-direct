@@ -3,7 +3,7 @@
 Created By            : Brysa
 Created Date          : 03/11/2026
 Created Version       : V1.0
-Description           : Test class for BS_EmbeddedDirectPageController (Broadsign Proposal button). Broadsign Direct is mocked. Runs as a
+Description           : Test class for BSDEmbeddedDirectPageController (Broadsign Proposal button). Broadsign Direct is mocked. Runs as a
                         test user with the Broadsign_User permission set (read access to Broadsign Proposal Id). Covers opening the
                         proposal as the clicking user, user not in Broadsign (403), login failure, a Broadsign error shown as returned,
                         the generic error and an Opportunity with no Proposal Id.
@@ -15,7 +15,7 @@ Modifiedby                 Version         Change Date         Purpose
 ______________________________________________________________________________________________________________________________________________________________________________________________
 **/
 @IsTest
-private class TestBS_EmbeddedDirectPageController {
+private class TestBSDEmbeddedDirectPageController {
 
     private static final String TEST_EMAIL = 'bsd.button.test@example.com';
 
@@ -60,14 +60,14 @@ private class TestBS_EmbeddedDirectPageController {
         };
     }
 
-    private static BS_EmbeddedDirectPageController run(BroadsignMock mock, String oppName) {
-        BS_EmbeddedDirectPageController ctrl;
+    private static BSDEmbeddedDirectPageController run(BroadsignMock mock, String oppName) {
+        BSDEmbeddedDirectPageController ctrl;
         User testUser = [SELECT Id FROM User WHERE Email = :TEST_EMAIL LIMIT 1];
         Test.setMock(HttpCalloutMock.class, mock);
-        Test.setCurrentPage(Page.BS_DirectEmbeddedProposal);
+        Test.setCurrentPage(Page.BSDDirectEmbeddedProposal);
         ApexPages.currentPage().getParameters().put('id', [SELECT Id FROM Opportunity WHERE Name = :oppName LIMIT 1].Id);
         System.runAs(testUser) {
-            ctrl = new BS_EmbeddedDirectPageController();
+            ctrl = new BSDEmbeddedDirectPageController();
             Test.startTest();
             ctrl.init();
             Test.stopTest();
@@ -78,10 +78,10 @@ private class TestBS_EmbeddedDirectPageController {
     @IsTest
     static void opensProposal() {
         BroadsignMock mock = new BroadsignMock();
-        BS_EmbeddedDirectPageController ctrl = run(mock, 'With Proposal');
+        BSDEmbeddedDirectPageController ctrl = run(mock, 'With Proposal');
 
         Assert.isTrue(ctrl.haveProposalId, 'Proposal should open: ' + ctrl.popupError);
-        Assert.areEqual(BroadsignDirectAPICalls.getEndpoint() + '/api/v1/proposal/embedded?t=token123', ctrl.embeddedURL, 'Embedded URL');
+        Assert.areEqual(BSDBroadsignDirectAPICalls.getEndpoint() + '/api/v1/proposal/embedded?t=token123', ctrl.embeddedURL, 'Embedded URL');
         Assert.areEqual('session=abc123', mock.requests[1].getHeader('Cookie'), 'Session cookie sent');
         Assert.isTrue(mock.requests[1].getEndpoint().contains('/api/v1/proposal/11468/embedded?login_as=' + EncodingUtil.urlEncode(TEST_EMAIL, 'UTF-8')), 'Opened as the clicking user');
         Assert.areEqual('<< ', ctrl.goBack, 'Back button text');
@@ -91,7 +91,7 @@ private class TestBS_EmbeddedDirectPageController {
     static void userNotInBroadsign() {
         BroadsignMock mock = new BroadsignMock();
         mock.embeddedStatus = 403;
-        BS_EmbeddedDirectPageController ctrl = run(mock, 'With Proposal');
+        BSDEmbeddedDirectPageController ctrl = run(mock, 'With Proposal');
 
         Assert.isFalse(ctrl.haveProposalId, 'Popup expected');
         Assert.areEqual(Label.BSD_Broadsign_User_Not_Found.replace('{0}', TEST_EMAIL), ctrl.popupError, 'User not found message');
@@ -102,7 +102,7 @@ private class TestBS_EmbeddedDirectPageController {
     static void loginFails() {
         BroadsignMock mock = new BroadsignMock();
         mock.loginStatus = 401;
-        BS_EmbeddedDirectPageController ctrl = run(mock, 'With Proposal');
+        BSDEmbeddedDirectPageController ctrl = run(mock, 'With Proposal');
 
         Assert.isFalse(ctrl.haveProposalId, 'Popup expected');
         Assert.areEqual(Label.BSD_Broadsign_Login_Failed, ctrl.popupError, 'Login failed message');
@@ -113,7 +113,7 @@ private class TestBS_EmbeddedDirectPageController {
     static void broadsignErrorShown() {
         BroadsignMock mock = new BroadsignMock();
         mock.embeddedStatus = 404;
-        BS_EmbeddedDirectPageController ctrl = run(mock, 'With Proposal');
+        BSDEmbeddedDirectPageController ctrl = run(mock, 'With Proposal');
 
         Assert.isFalse(ctrl.haveProposalId, 'Popup expected');
         Assert.areEqual(mock.errorBody, ctrl.popupError, 'Broadsign response shown');
@@ -124,14 +124,14 @@ private class TestBS_EmbeddedDirectPageController {
         BroadsignMock mock = new BroadsignMock();
         mock.embeddedStatus = 500;
         mock.errorBody = '<!DOCTYPE html><html>error</html>';
-        BS_EmbeddedDirectPageController ctrl = run(mock, 'With Proposal');
+        BSDEmbeddedDirectPageController ctrl = run(mock, 'With Proposal');
 
         Assert.areEqual(Label.Generic_error, ctrl.popupError, 'Generic error message');
     }
 
     @IsTest
     static void noProposalId() {
-        BS_EmbeddedDirectPageController ctrl = run(new BroadsignMock(), 'No Proposal');
+        BSDEmbeddedDirectPageController ctrl = run(new BroadsignMock(), 'No Proposal');
 
         Assert.isFalse(ctrl.haveProposalId, 'Popup expected');
         Assert.areEqual(Label.Proposal_Not_Found, ctrl.popupError, 'Proposal not found message');

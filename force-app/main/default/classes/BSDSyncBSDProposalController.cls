@@ -14,7 +14,7 @@ ________________________________________________________________________________
  * This Apex class is responsible for syncing a Broadsign proposal with an Opportunity.
  * It provides a method to initiate the sync process.
  */
-global class SyncBSDProposalController {
+global class BSDSyncBSDProposalController {
 
     public static String sessionID = '';
 
@@ -52,7 +52,7 @@ global class SyncBSDProposalController {
                 String batchSizeStr = System.Label.SyncBSDProposalBatchSize;
                 Integer batchSize = integer.valueOf(batchSizeStr);
                 
-                SyncBSDProposalBatchController sbpbc = new SyncBSDProposalBatchController(Integer.valueOf(oppList[0].Broadsign_Proposal_Id__c),opportunityId,oppList[0].name,UserInfo.getUserId());
+                BSDSyncBSDProposalBatchController sbpbc = new BSDSyncBSDProposalBatchController(Integer.valueOf(oppList[0].Broadsign_Proposal_Id__c),opportunityId,oppList[0].name,UserInfo.getUserId());
                 if(!Test.isRunningTest())
                 {
                     ID batchprocessid = database.executeBatch(sbpbc,batchSize);   

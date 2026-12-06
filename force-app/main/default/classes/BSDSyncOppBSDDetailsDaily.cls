@@ -13,16 +13,16 @@ ________________________________________________________________________________
 /*  
 //code to run the schedule class
 SchedulableContext sc = null;
-SyncOppBSDDetailsDaily tsc = new SyncOppBSDDetailsDaily();
+BSDSyncOppBSDDetailsDaily tsc = new BSDSyncOppBSDDetailsDaily();
 tsc.execute(sc);  
 */
-global class SyncOppBSDDetailsDaily implements Database.Batchable<SObject>,Database.AllowsCallouts,Schedulable{
+global class BSDSyncOppBSDDetailsDaily implements Database.Batchable<SObject>,Database.AllowsCallouts,Schedulable{
 
         /*
      * Constructor
      * Global no-argument constructor so the installing org can create and schedule this job.
      */
-    global SyncOppBSDDetailsDaily() {}
+    global BSDSyncOppBSDDetailsDaily() {}
     
     /**
 * This method is called by the scheduler, Implements the execute method from the Schedulable interface
@@ -32,7 +32,7 @@ global class SyncOppBSDDetailsDaily implements Database.Batchable<SObject>,Datab
     {    
         Integer batchSize = Integer.valueOf(System.Label.SyncOppBSDDetailsDailyBatchSize);
         
-        SyncOppBSDDetailsDaily smwxrbc = new SyncOppBSDDetailsDaily();
+        BSDSyncOppBSDDetailsDaily smwxrbc = new BSDSyncOppBSDDetailsDaily();
         ID batchprocessid = Database.executeBatch(smwxrbc, batchSize); 
     }
     
@@ -47,7 +47,7 @@ global class SyncOppBSDDetailsDaily implements Database.Batchable<SObject>,Datab
     
     /**
 * This method is called by the Batch, Implements the Execute method from the Batchable interface
-* Callouts the BroadsignDirectSyncStage.syncBSDProposalStatus method for each opportunities.   
+* Callouts the BSDBroadsignDirectSyncStage.syncBSDProposalStatus method for each opportunities.   
 *
 */
     public void execute(Database.BatchableContext bc, List<SObject> scope) 
@@ -63,12 +63,12 @@ global class SyncOppBSDDetailsDaily implements Database.Batchable<SObject>,Datab
             Integer batchSize = integer.valueOf(batchSizeStr);
             if(!Test.isRunningTest())
             {
-                SyncBSDProposalBatchController sbpbc = new SyncBSDProposalBatchController(Integer.valueOf(opp.Broadsign_Proposal_Id__c),opp.id,opp.name,'');
+                BSDSyncBSDProposalBatchController sbpbc = new BSDSyncBSDProposalBatchController(Integer.valueOf(opp.Broadsign_Proposal_Id__c),opp.id,opp.name,'');
                 ID batchprocessid = database.executeBatch(sbpbc,batchSize);   
             }*/
         }
         
-        BroadsignDirectSyncStage.syncBSDProposalStatus(oppList); //call this method to sync the BSD details as it should do on sync of BSD proposal.
+        BSDBroadsignDirectSyncStage.syncBSDProposalStatus(oppList); //call this method to sync the BSD details as it should do on sync of BSD proposal.
     }
     
     /**

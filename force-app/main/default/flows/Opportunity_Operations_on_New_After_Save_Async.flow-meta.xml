@@ -1,52 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Send_Proposal_to_Broadsign</name>
+        <name>Send_Proposal_to_Broadsign1</name>
         <label>Send Proposal to Broadsign</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
-        <actionName>BSD_SendProposalAction</actionName>
+        <actionName>BSDSendProposalAction</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Proposal_Created</targetReference>
         </connector>
-        <faultConnector>
-            <targetReference>Save_Fault</targetReference>
-        </faultConnector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <flowTransactionModel>Automatic</flowTransactionModel>
         <inputParameters>
             <name>clientAddress</name>
             <value>
                 <elementReference>fClientAddress</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
             </value>
         </inputParameters>
         <inputParameters>
             <name>clientId</name>
             <value>
                 <elementReference>$Record.AccountId</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
             </value>
         </inputParameters>
         <inputParameters>
             <name>clientName</name>
             <value>
                 <elementReference>$Record.Account.Name</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
             </value>
         </inputParameters>
         <inputParameters>
             <name>contractId</name>
             <value>
                 <elementReference>$Record.Id</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
             </value>
+        </inputParameters>
+        <inputParameters>
+            <name>contractNumber</name>
         </inputParameters>
         <inputParameters>
             <name>description</name>
             <value>
                 <elementReference>$Record.Description</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
             </value>
         </inputParameters>
         <inputParameters>
             <name>discount</name>
             <value>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
                 <numberValue>0.0</numberValue>
             </value>
         </inputParameters>
@@ -54,6 +60,7 @@
             <name>name</name>
             <value>
                 <elementReference>$Record.Name</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
             </value>
         </inputParameters>
         <inputParameters>
@@ -67,9 +74,10 @@
             <name>price</name>
             <value>
                 <elementReference>fPrice</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
             </value>
         </inputParameters>
-        <nameSegment>BSD_SendProposalAction</nameSegment>
+        <nameSegment>BSDSendProposalAction</nameSegment>
         <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
@@ -92,7 +100,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Send_Proposal_to_Broadsign</targetReference>
+                <targetReference>Send_Proposal_to_Broadsign1</targetReference>
             </connector>
             <label>Yes, Proposal Id is null</label>
         </rules>
@@ -110,7 +118,7 @@
             <name>Yes_Created</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Send_Proposal_to_Broadsign.proposalId</leftValueReference>
+                <leftValueReference>Send_Proposal_to_Broadsign1.proposalId</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -124,17 +132,17 @@
     <formulas>
         <name>fClientAddress</name>
         <dataType>String</dataType>
-        <expression>MID( IF(ISBLANK({!$Record.Account.BillingStreet}), "", ", " &amp; {!$Record.Account.BillingStreet}) &amp; IF(ISBLANK({!$Record.Account.BillingCity}), "", ", " &amp; {!$Record.Account.BillingCity}) &amp; IF(ISBLANK({!$Record.Account.BillingState}), "", ", " &amp; {!$Record.Account.BillingState}) &amp; IF(ISBLANK({!$Record.Account.BillingPostalCode}), "", ", " &amp; {!$Record.Account.BillingPostalCode}) &amp; IF(ISBLANK({!$Record.Account.BillingCountry}), "", ", " &amp; {!$Record.Account.BillingCountry}), 3, 1000)</expression>
+        <expression>MID( IF(ISBLANK({!$Record.Account.BillingStreet}), &quot;&quot;, &quot;, &quot; &amp; {!$Record.Account.BillingStreet}) &amp; IF(ISBLANK({!$Record.Account.BillingCity}), &quot;&quot;, &quot;, &quot; &amp; {!$Record.Account.BillingCity}) &amp; IF(ISBLANK({!$Record.Account.BillingState}), &quot;&quot;, &quot;, &quot; &amp; {!$Record.Account.BillingState}) &amp; IF(ISBLANK({!$Record.Account.BillingPostalCode}), &quot;&quot;, &quot;, &quot; &amp; {!$Record.Account.BillingPostalCode}) &amp; IF(ISBLANK({!$Record.Account.BillingCountry}), &quot;&quot;, &quot;, &quot; &amp; {!$Record.Account.BillingCountry}), 3, 1000)</expression>
     </formulas>
     <formulas>
         <name>fErrorMessage</name>
         <dataType>String</dataType>
-        <expression>LEFT("Create Broadsign proposal failed: " &amp; {!Send_Proposal_to_Broadsign.errorMessage}, 255)</expression>
+        <expression>LEFT(&quot;Create Broadsign proposal failed: &quot; &amp; {!Send_Proposal_to_Broadsign1.errorMessage}, 255)</expression>
     </formulas>
     <formulas>
         <name>fFaultMessage</name>
         <dataType>String</dataType>
-        <expression>LEFT("Create Broadsign proposal failed: " &amp; {!$Flow.FaultMessage}, 255)</expression>
+        <expression>LEFT(&quot;Create Broadsign proposal failed: &quot; &amp; {!$Flow.FaultMessage}, 255)</expression>
     </formulas>
     <formulas>
         <name>fPrice</name>
@@ -177,30 +185,9 @@
             </value>
         </filters>
         <inputAssignments>
-            <field>BSDirect__Last_Sync_Error_Message__c</field>
+            <field>Last_Sync_Error_Message__c</field>
             <value>
                 <elementReference>fErrorMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Save_Fault</name>
-        <label>Save Fault</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>BSDirect__Last_Sync_Error_Message__c</field>
-            <value>
-                <elementReference>fFaultMessage</elementReference>
             </value>
         </inputAssignments>
         <object>Opportunity</object>

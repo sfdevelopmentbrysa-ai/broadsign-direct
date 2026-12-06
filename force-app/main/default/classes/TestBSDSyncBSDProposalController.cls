@@ -3,8 +3,8 @@
 Created By            : Brysa
 Created Date          : 03/11/2026
 Created Version       : V1.0
-Description           : Test class for SyncBSDProposalController and SyncBSDProposalBatchController (Sync BSD Proposal button). Broadsign Direct
-                        is mocked with BSDMockHttpResponseGenerator. Test data uses only standard fields and Broadsign Direct package fields.
+Description           : Test class for BSDSyncBSDProposalController and BSDSyncBSDProposalBatchController (Sync BSD Proposal button). Broadsign Direct
+                        is mocked with BSD_BSDMockHttpResponseGenerator. Test data uses only standard fields and Broadsign Direct package fields.
 --------------------------------------------------------------------------------------------------------------------------------------------
 ___________________________________________________________________________Change Log_________________________________________________________________________________________________________
 
@@ -13,14 +13,14 @@ Modifiedby                 Version         Change Date         Purpose
 ______________________________________________________________________________________________________________________________________________________________________________________________
 **/
 @isTest
-public class TestSyncBSDProposalController {
+public class TestBSDSyncBSDProposalController {
 
-    // Test method to cover  SyncBSDProposalController and SyncBSDProposalBatchController classes
+    // Test method to cover  BSDSyncBSDProposalController and BSDSyncBSDProposalBatchController classes
     @isTest
     public static void testSyncBSDProposalBatchController()
     {
         // Set mock callout class 
-        Test.setMock(HttpCalloutMock.class, new BSDMockHttpResponseGenerator());
+        Test.setMock(HttpCalloutMock.class, new BSD_BSDMockHttpResponseGenerator());
         
         Account acc = new Account(Name='test');
         insert acc;
@@ -116,13 +116,13 @@ public class TestSyncBSDProposalController {
         
                 
         Test.startTest();
-        SyncBSDProposalBatchController sbpbc = new SyncBSDProposalBatchController(1,opp1.id,'test opp name',UserInfo.getUserId());
+        BSDSyncBSDProposalBatchController sbpbc = new BSDSyncBSDProposalBatchController(1,opp1.id,'test opp name',UserInfo.getUserId());
         ID batchprocessid = database.executeBatch(sbpbc,200);   
            
-        //resync so that the update Opp BSD deatils will execute in SyncBSDProposalBatchController class
+        //resync so that the update Opp BSD deatils will execute in BSDSyncBSDProposalBatchController class
         ID batchprocessid1 = database.executeBatch(sbpbc,200);  
         
-        //resync so that the update Opp BSD deatils will execute in SyncBSDProposalBatchController class
+        //resync so that the update Opp BSD deatils will execute in BSDSyncBSDProposalBatchController class
         ID batchprocessid2 = database.executeBatch(sbpbc,200);  
         Test.stopTest();
     }
@@ -132,7 +132,7 @@ public class TestSyncBSDProposalController {
     public static void testSyncProposalOfOpp()
     {
         // Set mock callout class 
-        Test.setMock(HttpCalloutMock.class, new BSDMockHttpResponseGenerator());
+        Test.setMock(HttpCalloutMock.class, new BSD_BSDMockHttpResponseGenerator());
         
         Account acc = new Account(Name='test');
         insert acc;
@@ -230,7 +230,7 @@ public class TestSyncBSDProposalController {
         Test.startTest();
         try
         {
-            SyncBSDProposalController.syncProposalOfOpp(String.valueOf(opp1.Id));
+            BSDSyncBSDProposalController.syncProposalOfOpp(String.valueOf(opp1.Id));
         }
         catch (Exception e) 
         {
@@ -238,7 +238,7 @@ public class TestSyncBSDProposalController {
         
         try
         {
-            SyncBSDProposalController.syncProposalOfOpp(String.valueOf(opp2.Id));
+            BSDSyncBSDProposalController.syncProposalOfOpp(String.valueOf(opp2.Id));
         }
         catch (Exception e) 
         {

@@ -9,4 +9,4 @@
     <masterLabel>Broadsign Proposal.</masterLabel>
     <openType>sidebar</openType>
     <protected>false</protected>
-    <url>/apex/BSDirect__BS_DirectEmbeddedProposal?id={!Opportunity.Id}</url></WebLink>
+    <url>/apex/BSDirect__BSDDirectEmbeddedProposal?id={!Opportunity.Id}</url></WebLink>
